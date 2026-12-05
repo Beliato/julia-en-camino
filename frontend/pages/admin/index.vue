@@ -297,6 +297,13 @@ function salir() {
         <UButton
           variant="ghost"
           color="gray"
+          icon="i-heroicons-pencil-square"
+          to="/admin/tarjetas"
+          aria-label="Ver las tarjetas que nos escribieron"
+        />
+        <UButton
+          variant="ghost"
+          color="gray"
           icon="i-heroicons-cog-6-tooth"
           to="/admin/ajustes"
           aria-label="Ajustes"
