@@ -15,6 +15,7 @@ from app.routers import (
     items,
     regalos,
     rsvp,
+    tarjetas,
     wishlist,
 )
 
@@ -98,6 +99,7 @@ app.include_router(fotos.router)
 app.include_router(regalos.router)
 app.include_router(invitaciones.router)
 app.include_router(rsvp.router)
+app.include_router(tarjetas.router)
 app.include_router(wishlist.router)
 
 
