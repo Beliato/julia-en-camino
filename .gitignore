@@ -1,5 +1,8 @@
 node_modules/
 .env
+.env.*
+!.env.example
+!.env.respaldo.example
 __pycache__/
 *.pyc
 .venv/
