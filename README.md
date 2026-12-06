@@ -145,6 +145,32 @@ consola de Railway con `ADMIN_EMAIL` y `ADMIN_PASSWORD`.
 Root directory `frontend`, framework Nuxt (autodetectado). Configurá
 `NUXT_PUBLIC_API_BASE` con la URL pública de la API en Railway.
 
+## Respaldos
+
+Ni Railway ni Cloudflare guardan una copia por su cuenta, y el botón de
+eliminar del admin borra el archivo de R2 de verdad. `scripts/respaldo.ps1`
+baja la base y todas las fotos a una carpeta tuya, fuera de los dos
+proveedores:
+
+```powershell
+cp .env.respaldo.example .env.respaldo   # completalo una vez
+.\scripts\respaldo.ps1
+```
+
+Necesita Docker corriendo; no instala nada (usa `postgres:16-alpine`, la
+misma imagen del `docker-compose`, y `rclone/rclone`). Por defecto deja el respaldo en
+`%USERPROFILE%\Respaldos\julia-en-camino`: los volcados de la base en
+`base/` (se conservan los últimos 10) y las fotos en `fotos/`.
+
+Las fotos se traen con `rclone copy`, no con `sync`: si una desaparece de
+R2, la copia local se queda. Para restaurar la base en un Postgres vacío,
+`psql "<DATABASE_URL>" -f base/julia-<fecha>.sql`.
+
+Dos avisos: en `.env.respaldo` va la URL **pública** del Postgres
+(`DATABASE_PUBLIC_URL` en Railway; la interna solo funciona entre sus
+servicios), y ese archivo tiene credenciales de producción — está en
+`.gitignore` y este repo es público.
+
 ## Documentación del diseño
 
 El proyecto se construyó con spec-driven development, en tandas:
